@@ -1,0 +1,57 @@
+[build-system]
+requires = ["setuptools>=68", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "scicomm-studio"
+version = "0.1.0"
+description = "科普工坊 — local Grok-powered toolkit for science-communication editors and short-video creators"
+readme = "README.md"
+requires-python = ">=3.11"
+license = { text = "MIT" }
+authors = [{ name = "蔚 王" }]
+keywords = ["science-communication", "科普", "grok", "xai", "editorial", "short-video"]
+classifiers = [
+  "Development Status :: 4 - Beta",
+  "Environment :: Console",
+  "Intended Audience :: Education",
+  "License :: OSI Approved :: MIT License",
+  "Programming Language :: Python :: 3",
+  "Programming Language :: Python :: 3.11",
+  "Programming Language :: Python :: 3.12",
+  "Programming Language :: Python :: 3.13",
+  "Topic :: Education",
+  "Topic :: Text Processing",
+]
+dependencies = [
+  "httpx>=0.27,<1",
+  "openpyxl>=3.1,<4",
+  "pydantic>=2.7,<3",
+  "python-dotenv>=1.0,<2",
+  "typer>=0.12,<1",
+  "rich>=13.7,<14",
+]
+
+[project.optional-dependencies]
+dev = [
+  "pytest>=8.2,<9",
+  "pytest-mock>=3.14,<4",
+]
+
+[project.scripts]
+scicomm = "scicomm_studio.cli:app"
+
+[project.urls]
+Homepage = "https://github.com/topics/science-communication"
+Documentation = "https://docs.x.ai"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.setuptools.package-data]
+scicomm_studio = ["py.typed"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["src"]
+addopts = "-q"
